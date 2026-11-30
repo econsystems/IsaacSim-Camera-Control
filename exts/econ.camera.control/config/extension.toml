@@ -1,0 +1,24 @@
+[package]
+version = "1.0.0"
+title = "e-con Camera Control"
+description = "One control window for every e-con camera in the stage. Finds cameras by the econ contract they carry (not by model), numbers each unit's ROS namespace so several cameras never collide, and publishes the twin's baked ROS 2 graphs with a per-sensor, per-output selection. DepthVista iToF cameras have their own extension."
+category = "Simulation"
+keywords = ["e-con", "camera", "stereo", "depth", "sensor", "ros2", "control"]
+authors = ["e-con Systems"]
+repository = "https://github.com/econsystems/IsaacSim-Camera-Control"
+icon = "data/icon.png"
+preview_image = "data/preview.png"
+readme = "docs/README.md"
+changelog = "docs/CHANGELOG.md"
+
+[dependencies]
+"omni.kit.menu.utils" = {}
+"omni.usd" = {}
+"omni.ui" = {}
+# isaacsim.ros2.bridge is NOT a dependency on purpose: if the ROS 2 bridge fails to start
+# (no ROS libraries on the machine) Kit shuts down every extension that depends on it, and
+# this window would disappear with it. Detection and the UI need no ROS; the bridge is
+# enabled on demand when publishing starts.
+
+[[python.module]]
+name = "econ.camera.control"
